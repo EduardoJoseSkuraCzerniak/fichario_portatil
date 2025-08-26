@@ -1120,7 +1120,7 @@ pre.code { /* Texto Pré-Formatado - Mantém espaços, quebras e tabublações*/
     box-shadow: 0 8px 20px var(--code-shadow);
 }
 
-/* Seleção de texto 📌 dentro do code  */
+/* Seleção/Arrasta de texto colorido 📌 dentro do code  */
 pre.code::selection,
 pre.code *::selection {
     background: var(--code-token-selection-bg);
@@ -1128,102 +1128,116 @@ pre.code *::selection {
 }
 
 /* Tokens de sintaxe 👾 dentro do pre.code */
-/* Keywords - Palavras chaves de linguagem */
-pre.code .token.keyword      { color: var(--code-token-keyword); font-weight: 600; }
-/* String, Number */
-pre.code .token.string       { color: var(--code-token-string); }
-pre.code .token.number       { color: var(--code-token-number); }
-/* Nomes de Funções*/
-pre.code .token.function     { color: var(--code-token-function); }
-/* // Comentários */
-pre.code .token.comment      { color: var(--code-token-comment); font-style: italic; }
-/* Tags HTML*/
-pre.code .token.tag          { color: var(--code-token-tag); }
-/* Atributos de tags*/
-pre.code .token.attr-name,
-pre.code .token.attr         { color: var(--code-token-attr); }
-/* Operadores e Pontuações*/
-pre.code .token.operator     { color: var(--code-token-operator); }
-pre.code .token.punctuation  { color: var(--code-token-punctuation); }
+    /* Keywords - Palavras 🔑 chaves de linguagem */
+    pre.code .token.keyword      { color: var(--code-token-keyword); font-weight: 600; }
+    /* String, 🔢 Number */
+    pre.code .token.string       { color: var(--code-token-string); }
+    pre.code .token.number       { color: var(--code-token-number); }
+    /* Nomes 🎫 de Funções*/
+    pre.code .token.function     { color: var(--code-token-function); }
+    /* // 💬 Comentários */
+    pre.code .token.comment      { color: var(--code-token-comment); font-style: italic; }
+    /* Tags 🔖 HTML*/
+    pre.code .token.tag          { color: var(--code-token-tag); }
+    /* Atributos 📂 de tags*/
+    pre.code .token.attr-name,
+    pre.code .token.attr         { color: var(--code-token-attr); }
+    /* Operadores e 🧮 Pontuações*/
+    pre.code .token.operator     { color: var(--code-token-operator); }
+    pre.code .token.punctuation  { color: var(--code-token-punctuation); }
 
 /* Imagens 📹 */
-.image-center {
-    /* Alinhamentos e Espaçamentos */
-    text-align: center;
-    margin: 12px 0;
-    padding: 6px 0;
-}
+    .image-center {
+        /* Alinhamentos e Espaçamentos */
+        text-align: center;
+        margin: 12px 0;
+        padding: 6px 0;
+    }
 
-/* */
-.image-center img {
-    max-width: 100%;
-    border-radius: 14px;
-    border: 1px solid rgba(0, 119, 204, 0.12);
-    transition: transform .28s ease, filter .28s ease, box-shadow .28s ease;
-    box-shadow: 0 8px 26px rgba(9, 20, 40, 0.06);
-    animation: neon-border 8s ease-in-out infinite;
-}
+/* Atribuição da tag 📷 <img> */
+    .image-center img {
+        /* Largura Responsiva */
+        max-width: 100%; 
+        /* Borda arredondada e colorida */
+        border-radius: 14px;
+        border: 1px solid rgba(0, 119, 204, 0.12);
+        /* Tempo de transições para hover */
+        transition: transform .28s ease, filter .28s ease, box-shadow .28s ease;
+        /* Sombra inicial leve */
+        box-shadow: 0 8px 26px rgba(9, 20, 40, 0.06);
+        /* Borda neon animada */
+        animation: neon-border 8s ease-in-out infinite;
+    }
 
-.image-center img:hover {
-    transform: scale(1.03);
-    box-shadow: 0 22px 56px rgba(9, 20, 40, 0.14), 0 0 36px rgba(77, 224, 255, 0.16);
-    filter: saturate(1.03) drop-shadow(0 0 18px rgba(77, 224, 255, 0.10));
-}
+/* Imagem 🦜 flutuante*/
+    .image-center img:hover {
+        /* Leve zoom */
+        transform: scale(1.03);
+        /* Sombra quadrada/caixa do elemento (mais intensa) */
+        box-shadow: 0 22px 56px rgba(9, 20, 40, 0.14), 0 0 36px rgba(77, 224, 255, 0.16);
+        /* Filtragem na saturação e sombra baseada na forma real*/
+        filter: saturate(1.03) drop-shadow(0 0 18px rgba(77, 224, 255, 0.10));
+    }
 
 /* Caption / Legenda 📇 de imagem */
-.caption {
-    font-family: 'Belanosima', sans-serif;
-    color: var(--accent-dark);
-    font-size: .95em;
-    margin-top: 8px;
-    text-align: center;
-}
-
-/* Utilities */
-.kw {
-    font-weight: 700;
-    text-decoration: underline;
-    color: var(--accent-dark);
-}
-
-.muted {
-    color: var(--muted);
-    font-size: 1em;
-}
-
-/* Responsive */
-@media (max-width:600px) {
-    h1 {
-        gap: 8px;
-        font-size: 1.05rem;
+    .caption {
+        font-family: 'Belanosima', sans-serif;
+        color: var(--accent-dark);
+        font-size: .95em;
+        margin-top: 8px;
+        text-align: center;
     }
 
-    .highlight {
-        font-size: .95rem;
-        padding: 6px 8px;
+/* Utilities Classes para <div> ou <span> 🥍 */
+/* Texto Keyword / 🔐 Palavra-Chave */
+    .kw {
+        font-weight: 700;
+        text-decoration: underline;
+        color: var(--accent-dark);
     }
 
-    .container {
-        padding: 14px;
+/* Texto de Baixo 🌘 Contraste */
+    .muted {
+        color: var(--muted);
+        font-size: 1em;
     }
 
-    .component {
-        padding: 12px;
+/* Responsive 🔛 */
+    @media (max-width:600px) {
+        /* Primeiro header */
+        h1 {
+            gap: 8px;
+            font-size: 1.05rem;
+        }
+        /* Destaque */
+        .highlight {
+            font-size: .95rem;
+            padding: 6px 8px;
+        }
+        /* */
+        .container {
+            padding: 14px;
+        }
+        /* */
+        .component {
+            padding: 12px;
+        }
+        /* Código de exemplo*/
+        pre.code {
+            font-size: .92em;
+        }
     }
 
-    pre.code {
-        font-size: .92em;
+/* Focus ♿ accessibility */
+/* Anchor / ⚓ Âncora de referência (link) */
+    a:focus,
+    /* */
+    button:focus,
+    input:focus,
+    .component:focus-within {
+        outline: 3px solid rgba(77, 224, 255, 0.18);
+        outline-offset: 3px;
     }
-}
-
-/* Focus accessibility */
-a:focus,
-button:focus,
-input:focus,
-.component:focus-within {
-    outline: 3px solid rgba(77, 224, 255, 0.18);
-    outline-offset: 3px;
-}
 
 /* Redução de Movimento 👐 do UX */
     /* @media (prefers-reduced-motion: reduce) 
