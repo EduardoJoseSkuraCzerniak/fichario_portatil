@@ -1,0 +1,1251 @@
+/* ===========================
+    Tokens / Variáveis 🌎 Globais / Raiz 🌱 do Documento
+   =========================== */
+    :root {
+        /* Raio padrão para bordas */
+        --radius: 12px;
+        /* Espaçamento padrão */
+        --pad: 20px;
+        /* Largura máxima de containers */
+        --maxw: 1000px;
+
+        /* Cores default - fallback */
+        --accent-dark: #004488;
+        --accent-mid: #3399ff;
+        --accent-light: #99caff;
+
+        /* Paleta para background */
+        --color-bg-light: #ffffff;
+        --color-bg-muted: #f9f9f9;
+        --color-bg-dark: #1b1b1d;
+
+        /* Paleta para texto */
+        --color-text: #222;
+        --color-text-muted: #666;
+        --color-text-accent: #0077cc;
+
+        /* Zebra default */
+        --zebra1: #f9f9f9;
+        --zebra2: #ffffff; 
+
+        /* Cor principal do texto/divisor */
+        --divider-primary: var(--color-text-accent, #0077cc);   
+        /* Cor neutra para divisória (linhas suaves) */
+        --divider-muted: var(--color-text-muted, #ccc);     
+        /* Cor de destaque (símbolos decorativos) */     
+        --divider-accent: var(--accent-mid, #3399ff);    
+        /* Cor dos ícones laterais */       
+        --divider-icon: var(--accent-light, #99caff);      
+        /* Cor principal dos divisores alternativos */
+        --divider-alt-color: var(--accent-mid); 
+        /* Tamanho base da fonte dos símbolos */
+        --divider-alt-size: 1em;     
+
+        /* Cores principais da box-info */
+        --box-info-border: rgba(0, 119, 204, 0.10);  /* Borda suave */
+        --box-info-bg: rgba(234, 244, 255, 0.95);    /* Fundo translúcido */
+        --box-info-shadow: rgba(9, 20, 40, 0.04);    /* Sombra suave */
+        --box-info-shadow-hover: rgba(9, 20, 40, 0.08); /* Sombra no hover */
+        /* Gradiente de brilho */
+        --box-info-glow1: rgba(77, 224, 255, 0.06);
+        --box-info-glow2: rgba(154, 123, 255, 0.04);
+        /* Configurações gerais de box-info */
+        --box-info-radius: 12px;  /* Raio do arredondamento */
+        --box-info-padding: 14px; /* Espaçamento interno */
+        --box-info-font: 'Comic Relief', cursive;  /* Fonte */
+
+        /* Cores semânticas para listas variadas */
+        --color-topic: var(--accent-topic, #0066aa);
+        --color-subtopic: var(--accent-subtopic, #004a99);
+        --color-independente: var(--accent-independente, #005577);
+        --color-subtopico: var(--accent-subtopico, #007799);
+        --color-item-subtopico: var(--accent-item-subtopico, #005599);
+        --color-micro: var(--accent-micro, #333);
+        --color-micro-filho: var(--accent-micro-filho, #555); 
+        
+        /* Paleta do bloco de código */
+        --code-bg: rgba(15, 23, 32, 0.06);             /* Fundo do <pre> */
+        --code-fg: var(--color-text, #222);            /* Cor do texto padrão */
+        --code-border: rgba(0, 0, 0, 0.05);            /* Cor da borda tracejada */
+        --code-shadow: rgba(0, 0, 0, 0.06);            /* Sombra leve, se usar */
+        --code-radius: 10px;                           /* Raio do <pre> */
+        --code-pad: 12px;                              /* Padding do <pre> */
+        --code-font: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace;
+
+        /* Paleta de tokens (para highlight opcional) */
+        --code-token-keyword: var(--accent-dark, #004488);
+        --code-token-string: #b35c00;                  /* Laranja queimado legível */
+        --code-token-number: #0f6;                     /* Verde vivo */
+        --code-token-function: #6b5d00;                /* Amarelo escuro */
+        --code-token-comment: #5f6a6a;                 /* Cinza/verde discreto */
+        --code-token-tag: var(--accent-mid, #3399ff);  /* Azul médio */
+        --code-token-attr: var(--accent-light, #99caff);
+        --code-token-operator: #7a3ac0;                /* Roxo */
+        --code-token-punctuation: #555;                /* Pontuação */
+        --code-token-selection-bg: rgba(0, 119, 204, .18); /* Seleção */
+        --code-token-selection-fg: inherit;
+
+        /* Fallbacks de segurança*/
+        --muted: #ccc;
+        }
+
+/* Base / Texto 📝 Customizado */
+    .custom-text {
+        /* Negrito */
+        font-weight: bold;
+        /* Distância entre texto e sublinhado */  
+        text-underline-offset: 4px;
+        /* Espressura da linha de sublinhado */
+        text-decoration-thickness: 2px;
+    }
+
+/* Neon 🎇 and Highlight / Keyframes */
+    /* ⏩ Gradiente destacado animado (esquerda para direita) */
+    @keyframes highlight-glow {
+        0%   { background-position: 0% 50%; }
+        50%  { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+    /* 💡 Brilho neon pulsante */
+    @keyframes neon-border {
+        0% {
+            box-shadow: 0 0 5px var(--neon1, #0077cc),
+                        0 0 10px var(--neon2, #99caff);
+        }
+        50% {
+            box-shadow: 0 0 12px var(--neon3, #3399ff),
+                        0 0 20px var(--neon4, #b3d9ff);
+        }
+        100% {
+            box-shadow: 0 0 5px var(--neon1, #0077cc),
+                        0 0 10px var(--neon2, #99caff);
+        }
+    }
+    /* 🪔 Brilho neon pulsante suave */
+    @keyframes neonPulseSlow {
+        0%   { transform: scale(.996); opacity: .82; }
+        50%  { transform: scale(1.01); opacity: 1; }
+        100% { transform: scale(.996); opacity: .82; }
+    }
+        /* 🦗 Brilho neon pulsante translúcido */
+    @keyframes highlightShift {
+    0% {
+        box-shadow: 0 0 8px var(--highlight1, rgba(77, 224, 255, 0.04)),
+                    0 0 18px var(--highlight2, rgba(154, 123, 255, 0.02));
+    }
+    50% {
+        box-shadow: 0 0 18px var(--highlight1-strong, rgba(77, 224, 255, 0.12)),
+                    0 0 30px var(--highlight2-strong, rgba(154, 123, 255, 0.05));
+    }
+    100% {
+        box-shadow: 0 0 8px var(--highlight1, rgba(77, 224, 255, 0.04)),
+                    0 0 18px var(--highlight2, rgba(154, 123, 255, 0.02));
+    }
+    }
+
+/* Animação de sublinhado 🎨 gradiente */
+    @keyframes underline-anim {
+        0%   { background-position: 0% 100%; }
+        50%  { background-position: 100% 100%; }
+        100% { background-position: 0% 100%; }
+    }
+    /* 🌊 Animado */
+    .animado {
+        background-size: 200% 3px;
+        background-repeat: no-repeat;
+        background-position: 0% 100%;
+        animation: underline-anim 2s linear infinite;
+        text-decoration: none;
+        padding-bottom: 2px;
+        background-image: linear-gradient(
+                                            to right, var(--underline-color, #0077cc), 
+                                            transparent, var(--underline-color, #0077cc)
+                                        );
+    }
+
+/* Tipos de ➰🎼 sublinhado */
+    /* ➖ Reto */
+    .reto { text-decoration-line: underline; text-decoration-style: solid; }  
+    /* ➿ Ondulado */
+    .ondulado { text-decoration-line: underline; text-decoration-style: wavy; }   
+    /* 🎬 Tracejado */
+    .tracejado { text-decoration-line: underline; text-decoration-style: dashed; }
+    /* 🚥 Pontilhado */
+    .pontilhado { text-decoration-line: underline; text-decoration-style: dotted; }
+    /* 🥢 Duplo  */
+    .duplo { text-decoration-line: underline; text-decoration-style: double; }
+
+/*  Kit de cores 🌈 para textos - Legíveis em fundo claro */
+
+    /* 🔴 Vermelhos */
+    .custom-text-vermelho { /* ❤️ Vermelho clássico */
+        --color: #CC0000;
+        color: var(--color);
+        text-decoration-color: var(--color);
+    }
+    .custom-text-vinho { /* 🍷 Vinho profundo */
+        --color: #722F37;
+        color: var(--color);
+        text-decoration-color: var(--color);
+    }
+    .custom-text-magenta { /* 🌸 Magenta vibrante */
+        --color: #CC00CC;
+        color: var(--color);
+        text-decoration-color: var(--color);
+    }
+
+    /* 🟠 Laranjas */
+    .custom-text-laranja { /* 🍊 Laranja queimado */
+        --color: #E67300;
+        color: var(--color);
+        text-decoration-color: var(--color);
+    }
+    .custom-text-pessego { /* 🍑 Pêssego */
+        --color: #CC855A;
+        color: var(--color);
+        text-decoration-color: var(--color);
+    }
+    .custom-text-salmao-queimado { /* 🍤 Salmão queimado */
+        --color: #E9967A;
+        color: var(--color);
+        text-decoration-color: var(--color);
+    }
+
+    /* 🟡 Amarelos e dourados */
+    .custom-text-amarelo { /* 🏆 Amarelo dourado queimado */
+        --color: #B3A300;
+        color: var(--color);
+        text-decoration-color: var(--color);
+    }
+    .custom-text-amarelo-esverdeado { /* 🌵 Amarelo-esverdeado */
+        --color: #7FBF00;
+        color: var(--color);
+        text-decoration-color: var(--color);
+    }
+
+    /* 🟢 Verdes */
+    .custom-text-verde-limao { /* 🍏 Verde limão */
+        --color: #32CD32;
+        color: var(--color);
+        text-decoration-color: var(--color);
+    }
+    .custom-text-verde-floresta { /* 🌲 Verde floresta */
+        --color: #228B22;
+        color: var(--color);
+        text-decoration-color: var(--color);
+    }
+    .custom-text-verde-agua { /* 🔫 Verde água */
+        --color: #20B2AA;
+        color: var(--color);
+        text-decoration-color: var(--color);
+    }
+    .custom-text-verde-menta { /* 🍃 Verde menta */
+        --color: #98FF98;
+        color: var(--color);
+        text-decoration-color: var(--color);
+    }
+
+    /* 🔵 Azuis */
+    .custom-text-ciano { /* 🥽 Ciano */
+        --color: #00FFFF;
+        color: var(--color);
+        text-decoration-color: var(--color);
+    }
+    .custom-text-turquesa { /* 🐬 Turquesa */
+        --color: #40E0D0;
+        color: var(--color);
+        text-decoration-color: var(--color);
+    }
+    .custom-text-azul-celeste { /* 🧣 Azul celeste */
+        --color: #87CEEB;
+        color: var(--color);
+        text-decoration-color: var(--color);
+    }
+    .custom-text-azul-tiffany { /* 🧪 Azul tiffany */
+        --color: #0ABAB5;
+        color: var(--color);
+        text-decoration-color: var(--color);
+    }
+    .custom-text-azul-royal { /* 👑 Azul royal */
+        --color: #4169E1;
+        color: var(--color);
+        text-decoration-color: var(--color);
+    }
+    .custom-text-azul-klein { /* 👖 Azul klein */
+        --color: #002FA7;
+        color: var(--color);
+        text-decoration-color: var(--color);
+    }
+    .custom-text-azul-marinho { /* 🦈 Azul marinho */
+        --color: #000080;
+        color: var(--color);
+        text-decoration-color: var(--color);
+    }
+
+    /* 🟣 Roxos */
+    .custom-text-anil { /* 🎶 Anil */
+        --color: #4B0082;
+        color: var(--color);
+        text-decoration-color: var(--color);
+    }
+    .custom-text-violeta { /* 🔮 Violeta */
+        --color: #8F00FF;
+        color: var(--color);
+        text-decoration-color: var(--color);
+    }
+    .custom-text-purpura-eletrica { /* 🍇 Púrpura elétrica */
+        --color: #BF00FF;
+        color: var(--color);
+        text-decoration-color: var(--color);
+    }
+    .custom-text-roxo { /* 🟣 Roxo */
+        --color: #800080;
+        color: var(--color);
+        text-decoration-color: var(--color);
+    }
+    .custom-text-lilas { /* 💜 Lilás suave */
+        --color: #A080A0;
+        color: var(--color);
+        text-decoration-color: var(--color);
+    }
+
+    /* 🌸 Rosas */
+    .custom-text-rosa-pink { /* 👛 Rosa pink */
+        --color: #CC0F70;
+        color: var(--color);
+        text-decoration-color: var(--color);
+    }
+    .custom-text-rosa-chiclete { /* 🧁 Rosa chiclete */
+        --color: #CC4E89;
+        color: var(--color);
+        text-decoration-color: var(--color);
+    }
+    .custom-text-rosa-pastel { /* 🍥 Rosa pastel */
+        --color: #FFB6C1;
+        color: var(--color);
+        text-decoration-color: var(--color);
+    }
+
+    /* ⚪ Tons neutros */
+    .custom-text-marrom-caqui { /* 🥜 Marrom caqui */
+        --color: #9A9440;
+        color: var(--color);
+        text-decoration-color: var(--color);
+    }
+    .custom-text-marrom-chocolate { /* 🍫 Marrom chocolate */
+        --color: #A0521D;
+        color: var(--color);
+        text-decoration-color: var(--color);
+    }
+    .custom-text-bege { /* 🩹 Bege */
+        --color: #A89F7A;
+        color: var(--color);
+        text-decoration-color: var(--color);
+    }
+    .custom-text-cinza-escuro { /* 🌑 Cinza escuro */
+        --color: #2F4F4F;
+        color: var(--color);
+        text-decoration-color: var(--color);
+    }
+    .custom-text-preto { /* ⚫ Preto */
+        --color: #000000;
+        color: var(--color);
+        text-decoration-color: var(--color);
+    }
+
+/*  Base 📦 */
+    /* HTML 🌏 Base */
+    html {
+        /* Altura mínima igual à tela inteira */
+        height: 100%;
+    }
+    /* Body 🕺 */
+    body {
+        /* Altura mínima igual à tela inteira */
+        height: 100%;
+        /*  Fonte 📰 padrão (com fallback caso a principal falhe) */
+        font-family: 'Comfortaa', system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+        /* 🎯 Cor do texto vinda de variável global */
+        color: var(--text);
+        /* 📏 Espaçamento interno do body */
+        padding: 14px;
+        /* 📚 Altura da linha para melhor legibilidade */
+        line-height: 1.7;
+        /* 🧭 Suavização da fonte para diferentes sistemas */
+        -webkit-font-smoothing: antialiased; /* Safari / Chrome */
+        -moz-osx-font-smoothing: grayscale; /* Firefox / macOS */
+    }
+    
+
+/* 🚢 Container Base */
+    .container {
+        /* Relativo para posicionamento de elementos */
+        position: relative;
+        /* Largura Máxima */
+        max-width: var(--maxw);
+        /* Margem externa centralizada */
+        margin: 14px auto;
+        /* Fundo Card */
+        background: var(--card-bg);
+        /* Espaçamento */
+        padding: var(--pad);
+        /* Arredondamento dos cantos - raio de círculo */
+        border-radius: calc(var(--radius) + 2px);
+        /* Borda principal */
+        border: 2px solid var(--accent, #0077cc);
+        /* Conteúdo pode ultrapassar levemente os limites */
+        overflow: visible;
+        /* Transições */
+        transition: 
+            transform .35s cubic-bezier(.2, .9, .3, 1), /* Velocidade curvada */
+            box-shadow .35s ease;
+        /* Animação neon borda - desacelera, acelera no meio, desacelera */
+        animation: neon-border 4s infinite ease-in-out;
+        /* Sombra inicial */
+        box-shadow: 0 0 12px var(--accent-rgba, rgba(0, 119, 204, 0.18));
+    }
+    /* ✨ Efeito neon externo com pseudo-elemento - maior e atrás */
+    .container::after {
+        /* Pseudo-elemento vazio para efeito visual */
+        content: "";
+        pointer-events: none;
+        /* Posicionado absoluto, ocupando área maior que o container */
+        position: absolute;
+        inset: -10px;
+        /* Arredondamento maior para encaixar o brilho */
+        border-radius: calc(var(--radius) + 10px);
+        /* Gradiente do brilho */
+        background: var(--container-glow, 
+            linear-gradient(
+                90deg, 
+                rgba(77, 224, 255, 0.12), 
+                rgba(154, 123, 255, 0.08), 
+                rgba(111, 241, 184, 0.06)
+            )
+        );
+        /* Suaviza o brilho */
+        filter: blur(14px);
+        /* Coloca atrás do container */
+        z-index: -1;
+        /* Opacidade do efeito */
+        opacity: 0.95;
+        /* Animação de pulsação */
+        animation: neonPulseSlow 8.5s ease-in-out infinite;
+    }
+    /* 📌 Efeito de destaque no hover ou foco interno */
+    .container:focus-within,
+    .container:hover {
+        /* Levanta o container levemente */
+        transform: translateY(-5px);
+        /* Sombras mais fortes ao interagir */
+        box-shadow: 
+            0 28px 60px rgba(9, 20, 40, 0.12), 
+            0 0 36px rgba(77, 224, 255, 0.10) inset;
+        /* Remove a animação para não conflitar com o destaque */
+        animation: none;
+    }
+
+
+/* Heading 📃 */
+    /* Título 📇 Principal */
+    h1 {
+        /* Alinhamento flexível */
+        display: flex;
+        /* Espaçamento de elementos filhos */
+        gap: 12px;
+        /* Centralizado horizontalmente e verticalmente */
+        align-items: center;
+        justify-content: center;
+        /* Quebra de linha */
+        flex-wrap: wrap;
+        /* Fonte */
+        font-family: 'Fredoka', sans-serif;
+        color: var(--accent-dark);
+        /* Margem externa */
+        margin: 6px 0 10px;
+    }
+    /* 👈 Título Esquerdo - Negrito */
+    h1 .title-left {
+        font-weight: 700;
+    }
+    /* 👉 Título Direito - Tamanho diminuido */
+    h1 .title-right {
+        font-size: .95em;
+    }
+
+/* Highlight ✨ / Destaque */
+    .highlight {
+        /* Comportamento de linha de texto */
+        display: inline-block;
+        /* Espaçamento interno */
+        padding: 4px 8px;
+        /* Bordas arredondadas */
+        border-radius: 6px;
+        /* Negrito */
+        font-weight: bold;
+        /* Cor do texto (variável) */
+        color: var(--accent-dark);
+        /* Tamanho do fundo para animação */
+        background-size: 300% 100%;
+        /* Animação de gradiente e transição suave */
+        animation: highlight-glow 3s infinite linear;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+        /* Sombra */
+        box-shadow: 0 0 10px rgba(3, 60, 100, 0.12);
+        /* Altura da linha */
+        line-height: 1.3;
+    }
+    /* Efeito hover */
+    .highlight:hover {
+        transform: translateY(-2px) scale(1.03);
+        box-shadow: 0 0 16px rgba(0, 119, 204, 0.2);
+    }
+    /* Tom 1 - Azul 🧊 bebê */
+    .highlight-tom1 { 
+        background: linear-gradient(
+            90deg, 
+            var(--tom1-start, #b3d9ff), 
+            var(--tom1-mid, #e6f7ff), 
+            var(--tom1-end, #b3d9ff)
+        );
+    }
+    /* Tom 2 - Azul 🧼 celeste */
+    .highlight-tom2 {
+        background: linear-gradient(
+            90deg, 
+            var(--tom2-start, #99ccff), 
+            var(--tom2-mid, #cce6ff), 
+            var(--tom2-end, #99ccff)
+        );
+    }
+    /* Tom 3 - Azul 👔 céu */
+    .highlight-tom3 {
+        background: linear-gradient(
+            90deg, 
+            var(--tom3-start, #80bfff), 
+            var(--tom3-mid, #b3daff), 
+            var(--tom3-end, #80bfff)
+        );
+    }
+    /* Tom 4 - Azul 🐬 médio */
+    .highlight-tom4 {
+        background: linear-gradient(
+            90deg, 
+            var(--tom4-start, #66b2ff), 
+            var(--tom4-mid, #99ccff), 
+            var(--tom4-end, #66b2ff)
+        );
+    }
+    /* Tom 5 - Azul 🧢 intenso */
+    .highlight-tom5 {
+        background: linear-gradient(
+            90deg, 
+            var(--tom5-start, #4da6ff), 
+            var(--tom5-mid, #80c1ff), 
+            var(--tom5-end, #4da6ff)
+        );
+    }
+
+/* Dividers / 📂 Divisórias */
+    .divider {
+        /* Alinhamento lado a lado */
+        display: flex;              
+        /* Centraliza verticalmente */
+        align-items: center;        
+        /* Espaçamento entre conteúdo e linhas */
+        gap: 12px;                  
+        margin: 18px 0;             
+    }
+    /* 📏 Linhas decorativas nas laterais */
+    .divider::before,
+    .divider::after {
+        content: "";           
+        /* Espaço lateral ocupado */     
+        flex: 1;       
+        /* Altura da linha */             
+        height: 1px;    
+        /* Gradiente linear com cor central */            
+        background: linear-gradient(
+            90deg,                  
+            transparent,
+            var(--divider-muted)
+        );
+        /* Bordas arredondadas */
+        border-radius: 2px;         
+    }
+    /* ✍️ Texto central da divisória */
+    .divider span {
+        color: var(--divider-muted); /* Cor neutra do texto */
+        font-size: 1.05em;           /* Leve aumento de tamanho */
+        display: inline-block;       /* Respeita espaçamentos */
+    }
+    /* 📌 Título decorativo no topo */
+    .divider-header {
+        text-align: center;          /* Centraliza o texto */
+        margin: 6px 0 14px;          /* Espaçamento acima e abaixo */
+    }
+    /* ✨ Linha especial do header com símbolos */
+    .divider-header::before {
+        content: "⋅.˳˳.⋅ॱ˙˙ॱ⋅.˳˳.⋅ॱ˙˙ॱᐧ.˳˳.⋅ ✦ ⋅.˳˳.⋅ॱ˙˙ॱ⋅.˳˳.⋅ॱ˙˙ॱᐧ.˳˳.⋅";
+        color: var(--divider-accent); /* Cor de destaque */
+        font-size: 0.98em;            /* Levemente menor */
+        display: block;               /* Ocupa linha inteira */
+    }
+    /* 📌 Rodapé decorativo */
+    .divider-footer {
+        text-align: center;
+        margin-top: 18px;
+    }
+    /* ✨ Linha especial do footer */
+    .divider-footer::before {
+        content: "•✦•······················•✦•";
+        color: var(--divider-accent);
+        font-size: 1.05em;
+        display: block;
+    }
+    /* ⚠️ Redefinição do .divider (segundo bloco) 
+    — Isso substitui propriedades do bloco anterior */
+    .divider {
+        text-align: center;           /* Centraliza conteúdo */
+        margin: 20px 0;               /* Ajusta espaçamento vertical */
+        color: var(--divider-primary); /* Cor principal */
+        font-size: 1.5em;              /* Aumenta tamanho */
+        letter-spacing: 2px;           /* Espaçamento entre letras */
+    }
+    /* 🎯 Redefinição das linhas laterais 
+    — Aqui já não são mais linhas, mas ícones */
+    .divider::before,
+    .divider::after {
+        content: "✦ ✧ ✦";              /* Símbolos decorativos */
+        margin: 0 10px;                 /* Espaço entre ícone e texto */
+        color: var(--divider-icon);     /* Cor dos ícones */
+    }
+    /* Divisores 🚧 Alternativos */
+    .divider-alt {
+        text-align: center;
+        margin: 18px 0;
+        color: var(--divider-alt-color);
+        font-size: var(--divider-alt-size);
+        line-height: 1.4;
+    }
+    /* 🔖 Cada alternativa recebe um ::before com seu desenho */
+    /* 1 — Estrelas ✨ */
+    .divider-alt1::before {
+        content: "✦ . ⁺  . ✦ ⁺ . ✦ . ⁺  . ✦ . ⁺  . ✦ . ⁺  . ✦ . ";
+        display: block;
+    }
+    /* 2 — Ornamento com arabescos e símbolos 🎀 delicados */
+    .divider-alt2::before {
+        content: "︶⊹︶︶୨୧︶︶⊹︶︶⊹︶︶୨୧︶︶⊹︶︶⊹︶︶୨୧︶︶⊹︶︶⊹";
+        display: block;
+    }
+    /* 3 — Estilo místico 📿 com caveira */
+    .divider-alt3::before {
+        content: "⋆⁺₊⋆ ━━━━⊱༒︎ • ༒︎⊰━━━━ ⋆⁺₊⋆";
+        display: block;
+    }
+    /* 4 — Traço 🩰 delicado com estrelas pequenas */
+    .divider-alt4::before {
+        content: "꒷꒦︶꒷꒦︶ ๋ ࣭ ⭑꒷꒦꒷꒦︶꒷꒦︶ ๋ ࣭ ⭑꒷꒦";
+        display: block;
+    }
+    /* 5 — Moldura central ♈ com símbolo */
+    .divider-alt5::before {
+        content: "༺𓆩༒︎𓆪༻";
+        display: block;
+    }
+    /* 6 — Linha com ar de 📜 pergaminho */
+    .divider-alt6::before {
+        content: "ྀི︶˚̣̣̣ ྀི◟ ͜ ◞˚̣̣̣ ྀི︶𓏴︶˚̣̣̣ ྀི◟ ͜ ◞˚̣̣̣ ྀི︶";
+        display: block;
+    }
+    /* 7 — Destaque com 💐 buquê */
+    .divider-alt7::before {
+        content: "❛ ━━━━━━･❪ 🎕 ❫ ･━━━━━━ ❜";
+        display: block;
+    }
+    /* 8 — Cruz e símbolos 🔱 religiosos */
+    .divider-alt8::before {
+        content: "˚̣̣̣ ꒷︶†︶꒷˚̣̣̣︶ ͡𑁬♱໒ ͡ ︶˚̣̣̣꒷︶†︶꒷ ˚̣̣̣";
+        display: block;
+    }
+    /* 9 — Linha de estrelas 🌠 repetitivas */
+    .divider-alt9::before {
+        content: "·͙⁺˚*•̩̩͙✩•̩̩͙*˚⁺‧͙⁺˚*•̩̩͙✩•̩̩͙*˚⁺‧͙⁺˚*•̩̩͙✩•̩̩͙*˚⁺‧͙";
+        display: block;
+    }
+
+/* Box info / 📦 Caixa de informação */
+    .box-info {
+        /* Relativo para posicionamento do ::before */
+        position: relative; 
+        /* Borda fina */
+        border: 1.8px solid var(--box-info-border); 
+        /* Fundo */
+        background: var(--box-info-bg); 
+        /* Espaçamento interno */
+        padding: var(--box-info-padding);
+        /* Arredondamento */
+        border-radius: var(--box-info-radius); 
+        /* Espaço vertical externo */
+        margin: 16px 0; 
+        /* Fonte */
+        font-family: var(--box-info-font); 
+        /* Animação ease = suave */
+        transition: transform .28s ease, box-shadow .28s ease; 
+        box-shadow: 0 8px 20px var(--box-info-shadow); /* Sombra inicial */
+    }
+    /* Brilho 🔅 neon externo */
+    .box-info::before {
+        content: "";
+        /* Não bloqueia cliques de elementos sobrepostos */
+        pointer-events: none; 
+        /* Posicionado em relação ao .box-info */
+        position: absolute; 
+        /* No inset valores negativos aummentam o elemento */
+        inset: -8px; 
+        /* Arredondamento proporcional */
+        border-radius: calc(var(--box-info-radius) + 8px); 
+        /* Fundo com gradiente linear de 2 cores */
+        background: linear-gradient(
+            90deg,
+            var(--box-info-glow1),
+            var(--box-info-glow2)
+        );
+        /* Desfoque para efeito de brilho */
+        filter: blur(10px); 
+        /* Fica atrás da caixa - Z é profundidade de empilhamento */
+        z-index: -1; 
+        /* Animação contínua  */
+        animation: neon-border 8s ease-in-out infinite; 
+    }
+    /* Interação ao passar o 💻👆💢 mouse */
+    .box-info:hover {
+        /* Leve elevação de altura */
+        transform: translateY(-6px); 
+        /* Sombra mais intensa */
+        box-shadow: 0 24px 44px var(--box-info-shadow-hover); 
+    }
+
+/* Badges / 🔖 Etiquetas */
+    .badges {
+        /* Espaçamento flexível lado a lado*/
+        display: flex;
+        gap: 8px;
+        /* Quebra de linha*/
+        flex-wrap: wrap;
+        /* Margem inferior */
+        margin-bottom: 10px;
+    }
+    /* Estilo 🔩 Base de Badges*/ 
+    .badge {
+        /* Espaço Interno*/
+        padding: 6px 10px;
+        /* Arrendondamento */
+        border-radius: 10px;
+        /* Tamanho da fonte - quadratim */
+        font-size: 1em;
+        /* Negrito */
+        font-weight: 700;
+        /* Borda */
+        border: 1px solid rgba(0, 0, 0, 0.04);
+        /* Transform muda a forma, posição, rotação ou escala*/
+        transition: transform .16s ease, box-shadow .16s ease;
+        /* Evita quebra de linha */
+        white-space: nowrap;
+    }
+    /* Animação 🐤 hover*/
+    .badge:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    }
+    /* Vemelho 🏩 magenta pastel */
+    .badge.vermelho-magenta-pastel {
+        background: linear-gradient(180deg, #ffd6e9, #ffb3d1);
+        color: #8a003b;
+        border-color: rgba(138, 0, 59, 0.15);
+    }
+    /* Vermelho 💟 pastel */
+    .badge.vermelho-pastel {
+        background: linear-gradient(180deg, #ffd6d6, #ffb3b3);
+        color: #7f1a1a;
+        border-color: rgba(127, 26, 26, 0.15);
+    }
+    /* Laranja 🛕 pastel */
+    .badge.laranja-pastel {
+        background: linear-gradient(180deg, #ffe6cc, #ffd1a3);
+        color: #7f3d00;
+        border-color: rgba(127, 61, 0, 0.15);
+    }
+    /* Amarelo 🍶 pastel */
+    .badge.amarelo-pastel {
+        background: linear-gradient(180deg, #fff9cc, #fff4a3);
+        color: #7f6b00;
+        border-color: rgba(127, 107, 0, 0.15);
+    }
+    /* Amarelo 🍈 esverdeado pastel */
+    .badge.amarelo-esverdeado-pastel {
+        background: linear-gradient(180deg, #f5ffcc, #ecffa3);
+        color: #637f00;
+        border-color: rgba(99, 127, 0, 0.15);
+    }
+    /* Verde 🍏 limão pastel */
+    .badge.verde-limao-pastel {
+        background: linear-gradient(180deg, #e0ffcc, #c8ffa3);
+        color: #4d7f00;
+        border-color: rgba(77, 127, 0, 0.15);
+    }
+    /* Verde 🌱 floresta pastel */
+    .badge.verde-floresta-pastel {
+        background: linear-gradient(180deg, #d6ffdd, #b3ffc4);
+        color: #0f6630;
+        border-color: rgba(15, 102, 48, 0.15);
+    }
+    /* Turquesa 🧃 pastel */
+    .badge.turquesa-pastel {
+        background: linear-gradient(180deg, #ccfff7, #a3ffef);
+        color: #007f73;
+        border-color: rgba(0, 127, 115, 0.15);
+    }
+    /* Ciano 🧼 pastel */
+    .badge.ciano-pastel {
+        background: linear-gradient(180deg, #ccf9ff, #a3f0ff);
+        color: #005e7f;
+        border-color: rgba(0, 94, 127, 0.15);
+    }
+    /* Azul 🧣 royal pastel */
+    .badge.azul-royal-pastel {
+        background: linear-gradient(180deg, #d6e4ff, #b3ccff);
+        color: #003d7f;
+        border-color: rgba(0, 61, 127, 0.15);
+    }
+    /* Azul 🧳 klein pastel */
+    .badge.azul-klein-pastel {
+        background: linear-gradient(180deg, #d6dbff, #b3baff);
+        color: #1a1f7f;
+        border-color: rgba(26, 31, 127, 0.15);
+    }
+    /* Violeta 🈳 pastel */
+    .badge.violeta-pastel {
+        background: linear-gradient(180deg, #e6ccff, #d1a3ff);
+        color: #4d007f;
+        border-color: rgba(77, 0, 127, 0.15);
+    }
+    /* Roxo 🔮 pastel*/
+    .badge.roxo-pastel {
+        background: linear-gradient(180deg, #ebccff, #dba3ff);
+        color: #5e007f;
+        border-color: rgba(94, 0, 127, 0.15);
+    }
+    /* Lilás 🪀 pastel */
+    .badge.lilas-pastel {
+        background: linear-gradient(180deg, #f1ccff, #e3a3ff);
+        color: #66007f;
+        border-color: rgba(102, 0, 127, 0.15);
+    }
+    /* Vinho 🍷 pastel*/
+    .badge.vinho-pastel {
+        background: linear-gradient(180deg, #ffd6e0, #ffb3c4);
+        color: #7f0033;
+        border-color: rgba(127, 0, 51, 0.15);
+    }
+    /* Rosa 🌸 pastel */
+    .badge.rosa-pastel {
+        background: linear-gradient(180deg, #ffe0eb, #ffc2d6);
+        color: #7f1a4d;
+        border-color: rgba(127, 26, 77, 0.15);
+    }
+    /* Pêssego 🍑 pastel */
+    .badge.pessego-pastel {
+        background: linear-gradient(180deg, #ffe6d6, #ffd1b3);
+        color: #7f3d1a;
+        border-color: rgba(127, 61, 26, 0.15);
+    }
+    /* Bege 🥠 pastel */
+    .badge.bege-pastel {
+        background: linear-gradient(180deg, #fff3e0, #ffe6cc);
+        color: #7f5a1a;
+        border-color: rgba(127, 90, 26, 0.15);
+    }
+    /* Marrom 🧤 caqui pastel */
+    .badge.marrom-caqui-pastel {
+        background: linear-gradient(180deg, #f0e6d6, #e0d1b3);
+        color: #5a3d1a;
+        border-color: rgba(90, 61, 26, 0.15);
+    }
+    /* Cinza 📻 pastel */
+    .badge.cinza-pastel {
+        background: linear-gradient(180deg, #f2f2f2, #e0e0e0);
+        color: #4d4d4d;
+        border-color: rgba(77, 77, 77, 0.15);
+    }
+    /* Branco 🦢 */
+    .badge.branco {
+        background: linear-gradient(180deg, #ffffff, #f7f7f7);
+        color: #333333;
+        border-color: rgba(0, 0, 0, 0.08);
+    }
+    /* Hover e animação 🎈 suave para todas as cores */
+    /* Pega qualquer badge 📚 que tenha 'pastel' no nome da classe */
+    .badge[class*="pastel"]:hover {
+        transform: translateY(-3px) scale(1.05);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    }
+    .badge.branco:hover {
+        /* Branco recebe sombra maior */
+        transform: translateY(-3px) scale(1.05); 
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    }
+
+/* Text / 📑 Lists */
+    /* Parágrafo 📰 */
+    .container p,
+    /* Unordered 📮 List = Lista não Ordenada (diferente de ol) */
+    .container ul,
+    /* Legenda da 📸 Imagem */
+    .container .caption {
+        max-width: 100%;
+        margin-left: 6px;
+        margin-right: 6px;
+        font-size: 1em;
+    }
+    /* Definição geral 🔗 de todos os parágrafo*/
+    p {
+        /* Identação de 🔜 parágrafo (primeira linha)*/
+        text-indent: 1.5em;
+        /* Margem 🚏 que separa os parágrafos*/
+        margin: 0.6em 0;
+    }
+    /* Parágrafo (do box-info 🧧) e legenda não possuem index e margem diferente*/
+    .box-info p,
+    .caption {
+        text-indent: 0;
+        margin: 0.35em 0; /* Margem vertical menor*/
+    }
+
+    /* Lista 📥 personalizada */
+    /* Configuração geral para todas as 🩺 listas*/
+    ul {
+        /* Remove as 'bolinhas' 🎱 padrão */
+        list-style: none; 
+        /* Remove espaço 🌀 das 'bolinhas' */
+        padding-left: 0;
+        /* Margem nas verticais 🚩 para separar os tópicos*/
+        margin: 6px 0;
+        font-size: 1em;
+    }
+    /* ✦ --- Nível 1 (ul.topic) */
+    /* Seletor 🚛 somente de itens de lista */
+    ul.topic>li {
+        margin: .46em 0; /* Margem vertical */
+    }
+    /* Antes 🏓 do texto do tópico */
+    ul.topic li::before {
+        content: "✦ ";
+        color: var(--color-topic);
+        margin-right: 6px;
+    }
+    /* ✧ --- Nível 1 filho (ul.subtopic) */
+    ul.subtopic>li {
+        margin: .42em 0;
+    }
+    ul.subtopic li::before {
+        content: "✧ ";
+        color: var(--color-subtopic);
+        margin-right: 6px;
+        margin-left: 6px;  /* Espaço para esquerda para subtópico*/
+    }
+    /* ✫ --- Tópico independente inferior (ul.indepente) */
+    ul.independente>li {
+        margin: .42em 0;
+    }
+    ul.independente li::before {
+        content: "✫ ";
+        color: var(--color-independente);
+        margin-right: 6px;
+    }
+    /* ✣ --- Subtópico */
+    ul.subtopico>li {
+        margin: .4em 0;
+    }
+    ul.subtopico li::before {
+        content: "✣ ";
+        color: var(--color-subtopico);
+        margin-right: 6px;
+    }
+    /* ➻ --- Item do subtópico */
+    ul.item-subtopico>li {
+        margin: .38em 0;
+    }
+    ul.item-subtopico li::before {
+        content: "➻ ";
+        color: var(--color-item-subtopico);
+        margin-right: 6px;
+    }
+    /* • --- Microtópico pai */
+    ul.micro>li {
+        margin: .36em 0;
+    }
+    ul.micro li::before {
+        content: "• ";
+        color: var(--color-micro);
+        margin-right: 8px;
+        margin-left: 12px;
+        font-weight: 700; /* Negrito para destaque*/
+    }
+    /* ◦ --- Microtópico filho */
+    ul.micro-filho>li {
+        margin: .34em 0;
+    }
+    ul.micro-filho li::before {
+        content: "◦ ";
+        color: var(--color-micro-filho);
+        margin-right: 8px;
+        margin-left: 14px;
+        font-weight: 700;
+    }
+
+
+/* Components 🦓 (zebra) para Seções */
+.component {
+    /* Preparação para flexibilidade futura de objetos filhos*/
+    position: relative; 
+    /* Cor semântica da borda esquerda*/
+    border-left: 3px solid var(--divider-muted);
+    /* Padding e Margin - Espaço interno e externo*/
+    padding: 14px;
+    margin: 14px 0;
+    /* Arrendondamento da borda */
+    border-radius: var(--box-info-radius, 10px);
+    /* Transição suave do hover */
+    transition: transform .25s ease, box-shadow .25s ease;
+    /* Background padrão */
+    background: var(--zebra1);
+}
+
+/* Background para seções ímpares 🧮*/
+.component:nth-of-type(odd) {
+    /* nth-of-type 📳 - Aplica para todo tipo de tag */
+    background: var(--zebra1);
+}
+
+/* Background para seções pares 🧦 */
+.component:nth-of-type(even) {
+    background: var(--zebra2);
+}
+
+/* Animação hover/flutuação */
+.component:hover {
+    /* Levanta 📨 card - transform é GPU-friendly */
+    transform: translateY(-6px);
+    /* Sombra e Glow */
+    box-shadow: 
+    0 22px 48px var(--box-info-shadow-hover), 
+    0 0 30px var(--box-info-glow2);
+}
+
+/* Subtítulos 📐 */
+.component h3 {
+    font-family: 'Fredoka', sans-serif;
+    color: var(--accent-dark);
+    /* Margem para elementos de baixo*/
+    margin: 0 0 8px;
+    /* Exibição flexível horizontal (row / lado a lado) */
+    display: flex;
+    /* Alinhamento vertical, para horizontal use justify-content*/
+    align-items: center;
+    gap: 8px;
+    font-size: 1.4em;
+    /* Posição relativa para símbolos ao redor */
+    position: relative;
+    /* Múltiplas camadas de sombra */
+    text-shadow:
+        1px 1px 0px var(--color-bg-light),
+        -1px -1px 0px var(--color-bg-light),
+        2px 1px 0px rgba(255, 255, 255, 0.5),
+        -2px -1px 0px rgba(255, 255, 255, 0.5),
+        3px 2px 0px rgba(255, 255, 255, 0.3),
+        -3px -2px 0px rgba(255, 255, 255, 0.3);
+}
+
+/* Pseudo-elementos: estrelas 💫 extras piscando ao redor */
+.component h3::before, /* Ambos antes e depois */
+.component h3::after {
+    /* Definição dos símbolos ao redor do título*/
+    content: "✦";
+    color: var(--divider-accent);
+    font-weight: 700;
+    font-size: 0.5em;
+    /* Alternate é uma animação de 'vai e volta' */
+    animation: twinkle 2s infinite ease-in-out alternate;
+}
+
+/* Animação pisca-pisca 🎄 */
+@keyframes twinkle {
+    0% {
+        opacity: 0.4;
+        transform: scale(0.9);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0.4;
+        transform: scale(0.9);
+    }
+}
+
+/* Code blocks / Bloco de 👩‍💻 Código */
+pre.code { /* Texto Pré-Formatado - Mantém espaços, quebras e tabublações*/
+    background: var(--code-bg);
+    color: var(--code-fg);
+    /* Espaço interno */
+    padding: var(--code-pad);
+    border-radius: var(--code-radius);
+    /* Fontes monoespaçadadas - ocupam o mesmo espaço */
+    font-family: var(--code-font);
+    /* Scroll horizontal */
+    overflow: auto;
+    font-size: .95em;
+    /* Espaço externo */
+    margin: 10px 0;
+    /* Borda tracejada */
+    border: 1px dashed var(--code-border);
+    /* Quebra de linha caso ultrapassar largura de container */
+    white-space: pre-wrap;
+    /* Quenra de palavras caso ultrapassar largura de container*/
+    word-break: break-word;
+    /* Sombra*/
+    box-shadow: 0 8px 20px var(--code-shadow);
+}
+
+/* Seleção/Arrasta de texto colorido 📌 dentro do code  */
+pre.code::selection,
+pre.code *::selection {
+    background: var(--code-token-selection-bg);
+    color: var(--code-token-selection-fg);
+}
+
+/* Tokens de sintaxe 👾 dentro do pre.code */
+    /* Keywords - Palavras 🔑 chaves de linguagem */
+    pre.code .token.keyword      { color: var(--code-token-keyword); font-weight: 600; }
+    /* String, 🔢 Number */
+    pre.code .token.string       { color: var(--code-token-string); }
+    pre.code .token.number       { color: var(--code-token-number); }
+    /* Nomes 🎫 de Funções*/
+    pre.code .token.function     { color: var(--code-token-function); }
+    /* // 💬 Comentários */
+    pre.code .token.comment      { color: var(--code-token-comment); font-style: italic; }
+    /* Tags 🔖 HTML*/
+    pre.code .token.tag          { color: var(--code-token-tag); }
+    /* Atributos 📂 de tags*/
+    pre.code .token.attr-name,
+    pre.code .token.attr         { color: var(--code-token-attr); }
+    /* Operadores e 🧮 Pontuações*/
+    pre.code .token.operator     { color: var(--code-token-operator); }
+    pre.code .token.punctuation  { color: var(--code-token-punctuation); }
+
+/* Imagens 📹 */
+    .image-center {
+        /* Alinhamentos e Espaçamentos */
+        text-align: center;
+        margin: 12px 0;
+        padding: 6px 0;
+    }
+
+/* Atribuição da tag 📷 <img> */
+    .image-center img {
+        /* Largura Responsiva */
+        max-width: 100%; 
+        /* Borda arredondada e colorida */
+        border-radius: 14px;
+        border: 1px solid rgba(0, 119, 204, 0.12);
+        /* Tempo de transições para hover */
+        transition: transform .28s ease, filter .28s ease, box-shadow .28s ease;
+        /* Sombra inicial leve */
+        box-shadow: 0 8px 26px rgba(9, 20, 40, 0.06);
+        /* Borda neon animada */
+        animation: neon-border 8s ease-in-out infinite;
+    }
+
+/* Imagem 🦜 flutuante*/
+    .image-center img:hover {
+        /* Leve zoom */
+        transform: scale(1.03);
+        /* Sombra quadrada/caixa do elemento (mais intensa) */
+        box-shadow: 0 22px 56px rgba(9, 20, 40, 0.14), 0 0 36px rgba(77, 224, 255, 0.16);
+        /* Filtragem na saturação e sombra baseada na forma real*/
+        filter: saturate(1.03) drop-shadow(0 0 18px rgba(77, 224, 255, 0.10));
+    }
+
+/* Caption / Legenda 📇 de imagem */
+    .caption {
+        font-family: 'Belanosima', sans-serif;
+        color: var(--accent-dark);
+        font-size: .95em;
+        margin-top: 8px;
+        text-align: center;
+    }
+
+/* Utilities Classes para <div> ou <span> 🥍 */
+/* Texto Keyword / 🔐 Palavra-Chave */
+    .kw {
+        font-weight: 700;
+        text-decoration: underline;
+        color: var(--accent-dark);
+    }
+
+/* Texto de Baixo 🌘 Contraste */
+    .muted {
+        color: var(--muted);
+        font-size: 1em;
+    }
+
+/* Responsive 🔛 */
+    @media (max-width:600px) {
+        /* Primeiro header */
+        h1 {
+            gap: 8px;
+            font-size: 1.05rem;
+        }
+        /* Destaque */
+        .highlight {
+            font-size: .95rem;
+            padding: 6px 8px;
+        }
+        /* */
+        .container {
+            padding: 14px;
+        }
+        /* */
+        .component {
+            padding: 12px;
+        }
+        /* Código de exemplo*/
+        pre.code {
+            font-size: .92em;
+        }
+    }
+
+/* Focus ♿ accessibility */
+/* Anchor / ⚓ Âncora de referência (link) */
+    a:focus,
+    /* */
+    button:focus,
+    input:focus,
+    .component:focus-within {
+        outline: 3px solid rgba(77, 224, 255, 0.18);
+        outline-offset: 3px;
+    }
+
+/* Redução de Movimento 👐 do UX */
+    /* @media (prefers-reduced-motion: reduce) 
+    * { animation-duration: 0.001ms !important;   
+        transition-duration: 0.001ms !important; }  
+    .container::after, 
+    .image-center img, 
+    .box-info::before, 
+    .highlight { 
+        animation: none !important; }
+    } */
